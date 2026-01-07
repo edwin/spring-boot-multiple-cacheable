@@ -16,5 +16,5 @@ import java.util.List;
  */
 @Repository
 public interface EmployeeRepository extends CrudRepository<Employee, Long> {
-    List<Employee> findTop10ByFirstnameLikeAndLastnameLike(String firstname, String lastname);
+    List<Employee> findTop10ByFirstnameLikeAndLastnameLikeIgnoreCase(String firstname, String lastname);
 }

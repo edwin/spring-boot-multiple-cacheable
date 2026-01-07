@@ -13,6 +13,7 @@ import org.springframework.cache.annotation.EnableCaching;
  * 07 Jan 2026 10:54
  */
 @SpringBootApplication
+@EnableCaching
 public class Main {
     public static void main(String[] args) {
         SpringApplication.run(Main.class, args);

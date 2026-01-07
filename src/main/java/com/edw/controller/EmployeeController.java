@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 /**
  * <pre>
  *  com.edw.controller.EmployeeController
@@ -36,6 +38,17 @@ public class EmployeeController {
             return ResponseEntity.notFound().build();
 
         return ResponseEntity.ok(employee);
+    }
+
+    @GetMapping("/employee/find-by-firstname-and-lastname/{firstname}/{lastname}")
+    public ResponseEntity getEmployeeByFirstnameAndLastname (@PathVariable String firstname, @PathVariable String lastname) {
+        log.info("getEmployeeByFirstnameAndLastname");
+
+        List<Employee> employees = employeeService.findEmployeesByFirstnameAndLastname(firstname, lastname);
+        if(employees.isEmpty())
+            return ResponseEntity.notFound().build();
+
+        return ResponseEntity.ok(employees);
     }
 
 }

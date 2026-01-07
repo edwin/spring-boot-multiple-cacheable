@@ -6,6 +6,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 /**
  * <pre>
  *  com.edw.service.EmployeeService
@@ -23,7 +25,17 @@ public class EmployeeService {
         this.employeeRepository = employeeRepository;
     }
 
+    @Cacheable(value = "query-cache",
+            key = "#id",
+            cacheManager = "infinispanCacheManager")
     public Employee getEmployee(Long id) {
         return employeeRepository.findById(id).orElse(new Employee());
+    }
+
+    @Cacheable(value = "employee-cache",
+            key = "#root.methodName + '-' + #firstname + '-' +  #lastname",
+            cacheManager = "caffeineCacheManager")
+    public List<Employee> findEmployeesByFirstnameAndLastname(String firstname, String lastname) {
+        return employeeRepository.findTop10ByFirstnameLikeAndLastnameLikeIgnoreCase(firstname + "%", lastname + "%");
     }
 }
